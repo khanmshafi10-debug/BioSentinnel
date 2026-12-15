@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+<g clip-path="url(#calendar_clip0_2018_1291)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18 4H2V18H18V4ZM2 2C0.895431 2 0 2.89543 0 4V18C0 19.1046 0.895431 20 2 20H18C19.1046 20 20 19.1046 20 18V4C20 2.89543 19.1046 2 18 2H2Z" fill="black" />
+<path d="M4 1C4 0.447715 4.44772 0 5 0C5.55228 0 6 0.447715 6 1V5C6 5.55228 5.55228 6 5 6C4.44772 6 4 5.55228 4 5V1Z" fill="black" />
+<path d="M9 1C9 0.447715 9.44772 0 10 0C10.5523 0 11 0.447715 11 1V5C11 5.55228 10.5523 6 10 6C9.44772 6 9 5.55228 9 5V1Z" fill="black" />
+<path d="M14 1C14 0.447715 14.4477 0 15 0C15.5523 0 16 0.447715 16 1V5C16 5.55228 15.5523 6 15 6C14.4477 6 14 5.55228 14 5V1Z" fill="black" />
+</g>
+<defs>
+<clipPath id="calendar_clip0_2018_1291">
+<rect width="20" height="20" fill="white" />
+</clipPath>
+</defs>
+</svg>

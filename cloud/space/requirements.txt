@@ -1,0 +1,15 @@
+# Gradio Space (free tier = ZeroGPU hardware, which accepts torch 2.8.0-2.13.0). Inference runs on CPU
+# (SENTINEL_DEVICE=cpu in app.py); same model libraries as the PC server.
+torch==2.8.0
+torchvision==0.23.0
+timm==1.0.31
+transformers==4.57.6
+opencv-python-headless
+scipy
+soundfile
+pypdf
+c2pa-python
+PyWavelets
+requests
+cryptography
+tqdm

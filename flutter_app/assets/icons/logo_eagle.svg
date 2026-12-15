@@ -1,0 +1,48 @@
+<svg width="120" height="96" viewBox="0 0 120 96" xmlns="http://www.w3.org/2000/svg">
+  <!-- BioSentinel eagle: layered neck feathers, head with brow ridge, eye with pupil,
+       feather-edge cuts and a golden hooked beak with nostril. Single-colour safe:
+       tinted versions keep every detail because the details are cut-outs. -->
+  <defs>
+    <linearGradient id="plumage" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#2A2A31"/>
+      <stop offset="0.55" stop-color="#121216"/>
+      <stop offset="1" stop-color="#050506"/>
+    </linearGradient>
+    <linearGradient id="beak" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#FFC93C"/>
+      <stop offset="0.6" stop-color="#F29A0E"/>
+      <stop offset="1" stop-color="#C86A00"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#plumage)" d="M46 33 C34 25 20 21 4 22 C17 27 28 34 38 43 Z"/>
+  <path fill="url(#plumage)" d="M42 44 C30 39 17 38 3 42 C15 46 27 51 37 57 Z"/>
+  <path fill="url(#plumage)" d="M41 56 C30 54 18 57 7 64 C19 64 30 67 39 71 Z"/>
+  <path fill="url(#plumage)" d="M45 66 C36 68 27 73 18 82 C29 79 38 79 47 81 Z"/>
+  <path fill="url(#plumage)" fill-rule="evenodd" d="
+    M34 45
+    C42 29 58 19 76 18
+    L95 19
+    C101 19.5 105 22 107 25
+    L104 58
+    L93 57.6
+    C87 61.5 79 64.5 71 65.5
+    C61 66.5 53 71 47 81
+    Z
+    M80 32.5 L99 29 C96.5 37 89 39.5 82.5 37.5 Z
+    M67 30 L101 24.2 L99.6 26.9 L69.2 32.2 Z
+    M52 64.5 C56 60 61 58 66.5 57.4 C62 59.2 58 62.4 54.6 66.8 Z
+    M46 52.5 C50 48 55 46 60.5 45.4 C56 47.2 52 50.4 48.6 54.8 Z
+    M43 40.5 C47 36 52 34 57.5 33.4 C53 35.2 49 38.4 45.6 42.8 Z"/>
+  <circle cx="90.6" cy="34" r="2.4" fill="#0B0B0F"/>
+  <path fill="url(#beak)" fill-rule="evenodd" d="
+    M104 24.5
+    C111 26.5 116 31 117.5 39.5
+    C119 47.5 117 55 112 62
+    L105.5 71
+    C106.5 64 104.5 59.5 100 58
+    L95.5 58
+    C99 53 101 47 102 40.5
+    C102.8 34 103.2 29 104 24.5
+    Z
+    M106.3 33.6 C108.5 32.7 110.2 33.7 110.6 35.7 C108.8 36 107.4 35.4 106.3 33.6 Z"/>
+</svg>

@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+cache/
+weights*/
+results/
+*.pt
+.venv/
+
+# local secrets (API keys for the optional external detector)
+.env
+data/
+logs_*.txt
+logs/
+share/
+.setup_cache/
+cloud/upload/
+tools/bin/*.exe
+website/public/downloads/*.apk
+docs/demo_raw_*.mp4

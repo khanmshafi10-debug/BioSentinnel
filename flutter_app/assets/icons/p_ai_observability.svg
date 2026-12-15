@@ -1,0 +1,33 @@
+<svg
+  id="AI_Observability_icon"
+  data-name="AI Observability icon"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+>
+  
+  <g>
+    <rect
+      fill="none" stroke="#ec0000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.82px"
+      x="8.84"
+      y="6.72"
+      width="39.07"
+      height="39.07"
+      rx="19.54"
+      ry="19.54"
+      transform="translate(5.24 -4.72) rotate(10.46)"
+    />
+    <line fill="none" stroke="#ec0000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.82px" x1="38.74" y1="42.8" x2="47.42" y2="56.27" />
+  </g>
+  <path
+    fill="none" stroke="#ec0000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.82px"
+    d="M20.21,18.44h15.62c2.33,0,4.22,1.89,4.22,4.22v2.67c0,6.64-5.39,12.03-12.03,12.03h0c-6.64,0-12.03-5.39-12.03-12.03v-2.67c0-2.33,1.89-4.22,4.22-4.22Z"
+  />
+  <g>
+    <circle fill="#ec0000" cx="23.7" cy="26.76" r="2.07" />
+    <circle fill="#ec0000" cx="32.34" cy="26.76" r="2.07" />
+  </g>
+  <path
+    fill="#ec0000"
+    d="M29.63,18.14h-2.82v-2.94c0-.32.26-.58.58-.58h1.66c.32,0,.58.26.58.58v2.94Z"
+  />
+</svg>

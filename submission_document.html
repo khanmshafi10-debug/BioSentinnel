@@ -1,0 +1,387 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Project - Working Prototype Submission</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+  }
+  body {
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    color: #1a1a1a;
+    line-height: 1.45;
+    font-size: 11pt;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    page-break-after: always;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .page:last-child {
+    page-break-after: avoid;
+  }
+  .header-title {
+    text-align: center;
+    font-size: 18pt;
+    font-weight: 800;
+    color: #1b365d;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+  }
+  .sub-title {
+    text-align: center;
+    font-size: 11.5pt;
+    font-style: italic;
+    color: #4a5568;
+    margin-bottom: 16px;
+  }
+  table.meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 14px;
+  }
+  table.meta-table td {
+    border: 1px solid #2d3748;
+    padding: 6px 10px;
+    font-size: 10.5pt;
+  }
+  table.meta-table td.label-col {
+    width: 28%;
+    font-weight: bold;
+    background-color: #f7fafc;
+  }
+  .purpose-box {
+    background-color: #f8fafc;
+    border-left: 4px solid #1b365d;
+    padding: 8px 12px;
+    font-size: 9.5pt;
+    color: #2d3748;
+    margin-bottom: 14px;
+  }
+  h2.section-heading {
+    font-size: 12.5pt;
+    font-weight: 700;
+    color: #1b365d;
+    border-bottom: 1.5px solid #cbd5e1;
+    padding-bottom: 3px;
+    margin-top: 14px;
+    margin-bottom: 8px;
+  }
+  h3.subsection-heading {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #2d3748;
+    margin-top: 8px;
+    margin-bottom: 3px;
+  }
+  .answer-text {
+    font-size: 10pt;
+    color: #1f2937;
+    margin-top: 0;
+    margin-bottom: 8px;
+    text-align: justify;
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    margin-bottom: 14px;
+  }
+  table.data-table th, table.data-table td {
+    border: 1px solid #4a5568;
+    padding: 6px 8px;
+    font-size: 9.5pt;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.data-table th {
+    background-color: #edf2f7;
+    font-weight: 700;
+    color: #1a202c;
+  }
+  .checkbox-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 6px;
+    font-size: 10pt;
+  }
+  .check-box {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border: 1.5px solid #1b365d;
+    background-color: #1b365d;
+    color: white;
+    text-align: center;
+    line-height: 12px;
+    font-size: 10px;
+    font-weight: bold;
+    margin-right: 8px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .footer-text {
+    text-align: center;
+    font-size: 8.5pt;
+    color: #718096;
+    margin-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div>
+    <div class="header-title">AI Project – Working Prototype Template</div>
+    <div class="sub-title">Student Submission Document</div>
+
+    <table class="meta-table">
+      <tr>
+        <td class="label-col">Project Title</td>
+        <td><strong>DeepFake-Sentinel: Multimodal Deepfake & AI Manipulation Detection System</strong></td>
+      </tr>
+      <tr>
+        <td class="label-col">Student Name(s) / Roll Number(s)</td>
+        <td>
+          1. <strong>Muhammed Shafi</strong> (Roll No: <strong>243588</strong>)<br>
+          2. <strong>Muhammed Hassaan</strong> (Roll No: <strong>243582</strong>)<br>
+          3. <strong>Muhammed Usman</strong> (Roll No: <strong>243604</strong>)
+        </td>
+      </tr>
+      <tr>
+        <td class="label-col">Course / Section</td>
+        <td>CS332 - Artificial Intelligence / Section A</td>
+      </tr>
+      <tr>
+        <td class="label-col">Instructor</td>
+        <td>Dr. / Prof. Course Instructor</td>
+      </tr>
+      <tr>
+        <td class="label-col">Submission Date</td>
+        <td>20 November 2026</td>
+      </tr>
+    </table>
+
+    <div class="purpose-box">
+      <strong>Purpose:</strong> This template demonstrates that the central AI concept of DeepFake-Sentinel works through a functional, multimodal proof-of-concept prototype.
+    </div>
+
+    <h2 class="section-heading">1. Project Overview</h2>
+    
+    <h3 class="subsection-heading">1.1 Problem Statement</h3>
+    <p class="answer-text">
+      Hyper-realistic AI deepfakes, face swaps, and synthetic voice cloning represent severe security threats, enabling identity theft, forensic fraud, and digital disinformation. Single-modality detectors fail when faced with unseen generative models or degraded media.
+    </p>
+
+    <h3 class="subsection-heading">1.2 Project Objective</h3>
+    <p class="answer-text">
+      To develop and demonstrate a functional prototype that detects deepfake manipulation by jointly evaluating facial motion/texture, biological skin blood pulse (rPPG), and synthetic voice anomalies into an explainable forensic verdict with strict false-alarm bounds (FPR &le; 3%).
+    </p>
+
+    <h3 class="subsection-heading">1.3 Proposed AI Functionality</h3>
+    <p class="answer-text">
+      <strong>Multimodal Binary Classification & Spatial/Temporal Anomaly Detection</strong>: Classifies input media as Real, Likely Fake, or Uncertain, accompanied by confidence probability scores, rPPG pulse waveforms, and Grad-CAM spatial heatmaps.
+    </p>
+
+    <h3 class="subsection-heading">1.4 Expected Input and Output</h3>
+    <p class="answer-text">
+      <strong>Input:</strong> 5–30 second MP4/WebM video, single-face JPG/PNG image, or voice recording (WAV/MP3/M4A/FLAC).<br>
+      <strong>Output:</strong> Overall verdict (Real / Fake / Uncertain), fused fake probability ({\text{fake}}$), branch breakdown (visual, pulse, voice), rPPG heartbeat graph (BPM/SNR), and localized visual artifact heatmaps.
+    </p>
+
+    <h2 class="section-heading">2. AI Method and Implementation</h2>
+
+    <h3 class="subsection-heading">2.1 AI Technique / Algorithm</h3>
+    <p class="answer-text">
+      <strong>Multimodal Neural Network Ensemble:</strong><br>
+      &bull; <strong>Visual Branch:</strong> EfficientNet-B4 spatial feature extractor + Temporal Convolutional Network (TCN) capturing 10 landmark motion dynamics.<br>
+      &bull; <strong>Physiological (rPPG) Branch:</strong> Remote photoplethysmography (CHROM & POS algorithms) fed into a 1D-CNN with Power Spectral Density (PSD).<br>
+      &bull; <strong>Audio Branch:</strong> 2D-CNN processing 64-band Log-Mel spectrograms and time/frequency phase coherence.<br>
+      &bull; <strong>Fusion & Decision Policy:</strong> Calibrated Logistic Regression on branch logits with an Uncertain Margin policy (&plusmn;0.10) and DFDC-winner EfficientNet-B7 veto.
+    </p>
+
+    <h3 class="subsection-heading">2.2 How the AI Logic Works</h3>
+    <p class="answer-text">
+      1. <em>Provenance Check:</em> Extracts C2PA credentials, XMP/AIGC metadata, and invisible watermarks (SD/SVD).<br>
+      2. <em>Preprocessing & Tracking:</em> MTCNN tracks the primary speaker's face; extracts 224&times;224 aligned face crops and RGB skin signals.<br>
+      3. <em>Branch Inference:</em> Visual, physiological, and audio branches infer individual manipulation logits.<br>
+      4. <em>Late Fusion:</em> Combines branch probabilities; marks borderline predictions as "Uncertain" to eliminate false accusations.<br>
+      5. <em>Grad-CAM Visualization:</em> Highlights spatial artifact zones on suspicious frames.
+    </p>
+
+    <h3 class="subsection-heading">2.3 Why This Method is Appropriate</h3>
+    <p class="answer-text">
+      Generative models can synthesize realistic surface textures but struggle to replicate synchronized biological cardiovascular pulse fluctuations (rPPG) and vocal tract acoustic phase coherency simultaneously. Multimodal fusion prevents evasion.
+    </p>
+
+    <h3 class="subsection-heading">2.4 Implementation Details</h3>
+    <p class="answer-text">
+      Implemented in Python 3.11 using PyTorch, Torchvision, OpenCV, SciPy, Timm, FastAPI (REST backend on port 8000), Streamlit (interactive UI on port 8501), and C2PA-Python.
+    </p>
+  </div>
+  <div class="footer-text">AI Project – Working Prototype Template | Page 1</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div>
+    <h2 class="section-heading" style="margin-top: 0;">3. Dataset / Data Description</h2>
+    <table class="data-table">
+      <tr>
+        <th style="width: 28%;">Item</th>
+        <th>Student Response</th>
+      </tr>
+      <tr>
+        <td><strong>Dataset name / source</strong></td>
+        <td><strong>ASVspoof 2019 LA</strong> (Hugging Face) and <strong>DigiFakeAV</strong> (Open MIT benchmark) + In-the-Wild & MLAAD voice subsets.</td>
+      </tr>
+      <tr>
+        <td><strong>Data type and domain</strong></td>
+        <td>Face-centered talking-head video clips (MP4/WebM) and human voice audio recordings (FLAC/WAV).</td>
+      </tr>
+      <tr>
+        <td><strong>Number of samples / records</strong></td>
+        <td>599 video clips (300 Real, 299 Fake from 4 generators: Sonic, Hallo, FVRA, EchoMimic) and 25,000+ ASVspoof audio utterances.</td>
+      </tr>
+      <tr>
+        <td><strong>Input features</strong></td>
+        <td>32 sampled 224&times;224 face crops, 10 facial landmark motion vectors, 30 Hz CHROM/POS skin traces, and 64-band Log-Mel spectrograms.</td>
+      </tr>
+      <tr>
+        <td><strong>Target / expected output</strong></td>
+        <td>Binary class label (0 = Real, 1 = Fake) and calibrated continuous manipulation score {\text{fake}} \in [0.0, 1.0]$.</td>
+      </tr>
+      <tr>
+        <td><strong>Pre-processing</strong></td>
+        <td>MTCNN face tracking with 1.3&times; margin box crop, 0.7–3.0 Hz Butterworth bandpass filtering for pulse, and 16 kHz audio STFT resampling.</td>
+      </tr>
+    </table>
+
+    <h2 class="section-heading">4. Minimum Prototype Features</h2>
+    <p style="font-size: 9.5pt; color: #4a5568; margin-bottom: 8px;">
+      The prototype implements the end-to-end working flow: <em>User Input &rarr; Multimodal AI Analysis &rarr; Explainable Output</em>.
+    </p>
+
+    <div class="checkbox-item"><span class="check-box">&#10003;</span> <strong>The user can provide or select an input:</strong> Web portal accepts video (MP4/WebM), image (JPG/PNG), or audio files (WAV/MP3).</div>
+    <div class="checkbox-item"><span class="check-box">&#10003;</span> <strong>The system runs the implemented AI algorithm/model on that input:</strong> Executes visual, rPPG, and audio neural branches.</div>
+    <div class="checkbox-item"><span class="check-box">&#10003;</span> <strong>The system displays a meaningful result:</strong> Shows Real/Fake/Uncertain verdict, probability meters, pulse rate (BPM), and Grad-CAM heatmaps.</div>
+    <div class="checkbox-item"><span class="check-box">&#10003;</span> <strong>A simple interface or interaction is available to trigger the process:</strong> Streamlit web portal with one-click "Analyze" button.</div>
+    <div class="checkbox-item"><span class="check-box">&#10003;</span> <strong>The output is generated by the actual algorithm/model, not a hard-coded response:</strong> Live dynamic inference on GPU/CPU.</div>
+
+    <h2 class="section-heading">5. Demonstration and Results</h2>
+
+    <h3 class="subsection-heading">5.1 Test Case(s)</h3>
+    <p class="answer-text">
+      &bull; <strong>Test Case 1 (Real Video):</strong> Natural video clip with genuine speaker, consistent skin illumination, and natural speech.<br>
+      &bull; <strong>Test Case 2 (Unseen Deepfake):</strong> Talking-head video generated by EchoMimic (unseen during training) from DigiFakeAV.<br>
+      &bull; <strong>Test Case 3 (Synthetic Voice):</strong> ASVspoof 2019 evaluation set attacks (A07–A19).
+    </p>
+
+    <h3 class="subsection-heading">5.2 Output / Result</h3>
+    <p class="answer-text">
+      &bull; <strong>Audio Branch:</strong> ROC-AUC <strong>0.991</strong> (95% CI: 0.990–0.993) on unseen attacks.<br>
+      &bull; <strong>Pulse Branch:</strong> ROC-AUC <strong>0.970</strong> (detecting unnatural generative temporal color flicker).<br>
+      &bull; <strong>Multimodal Fusion:</strong> ROC-AUC <strong>0.966</strong> on portal-valid test clips; False Positive Rate strictly controlled at 3.4% with 93% precision.
+    </p>
+
+    <h3 class="subsection-heading">5.3 Evidence</h3>
+    <p class="answer-text">
+      The running portal renders interactive probability breakdown meters, 30 Hz rPPG pulse waveforms (BPM & SNR), suspicious temporal segments, and Grad-CAM artifact heatmaps highlighting facial manipulation boundaries.
+    </p>
+
+    <h3 class="subsection-heading">5.4 Result Interpretation</h3>
+    <p class="answer-text">
+      The results confirm that multimodal fusion successfully mitigates individual branch vulnerabilities. Where single-frame face detectors overfit to known generators, biological skin pulse fluctuations and phase coherence correctly discriminate unseen fakes.
+    </p>
+
+    <h3 class="subsection-heading">5.5 Limitations</h3>
+    <p class="answer-text">
+      &bull; Video must contain a visible frontal/near-frontal face of at least 5 seconds duration.<br>
+      &bull; Heavy compression/downscaling (e.g. repeated WhatsApp transcoding) erases high-frequency forensic artifacts.
+    </p>
+  </div>
+  <div class="footer-text">AI Project – Working Prototype Template | Page 2</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div>
+    <h2 class="section-heading" style="margin-top: 0;">6. How to Run the Project</h2>
+    <table class="data-table">
+      <tr>
+        <th style="width: 28%;">Item</th>
+        <th>Instructions</th>
+      </tr>
+      <tr>
+        <td><strong>Software / environment</strong></td>
+        <td>Windows 10/11, Python 3.11, Google Chrome Browser, NVIDIA CUDA 12.1+ / CPU mode.</td>
+      </tr>
+      <tr>
+        <td><strong>Required libraries / dependencies</strong></td>
+        <td><code>torch</code>, <code>torchvision</code>, <code>fastapi</code>, <code>uvicorn</code>, <code>streamlit</code>, <code>opencv-python-headless</code>, <code>scipy</code>, <code>pandas</code>, <code>timm</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Dataset location</strong></td>
+        <td>Trained model weights located in <code>weights/</code> (<code>visual.pt</code>, <code>pulse.pt</code>, <code>audio.pt</code>, <code>fusion.json</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Execution steps</strong></td>
+        <td>
+          1. Open Command Prompt / PowerShell in project root directory.<br>
+          2. Activate virtual environment: <code>.\.venv\Scripts\activate</code><br>
+          3. Launch API & Frontend: <code>run_portal.bat</code> (or <code>uvicorn api.main:app --port 8000</code> and <code>streamlit run app/streamlit_app.py</code>).<br>
+          4. Open Chrome browser at: <code>http://localhost:8501</code> (API health at <code>http://localhost:8000/health</code>).
+        </td>
+      </tr>
+      <tr>
+        <td><strong>How to test the AI functionality</strong></td>
+        <td>Upload any video (MP4/WebM), image, or audio clip via the file uploader and click <strong>"Analyze"</strong>. Inspect the final verdict, probability breakdown, extracted rPPG heartbeat curve, and Grad-CAM heatmaps.</td>
+      </tr>
+    </table>
+
+    <h2 class="section-heading">7. Code and Submission Checklist</h2>
+    <div class="checkbox-item"><span class="check-box">&#10003;</span> Working source code is included and organized in <code>sentinel/</code>, <code>api/</code>, and <code>app/</code>.</div>
+    <div class="checkbox-item"><span class="check-box">&#10003;</span> The required dataset instructions and pre-trained weights in <code>weights/</code> are included.</div>
+    <div class="checkbox-item"><span class="check-box">&#10003;</span> The project runs without errors in the stated Windows/Python 3.11 environment.</div>
+    <div class="checkbox-item"><span class="check-box">&#10003;</span> The implemented AI algorithms (EfficientNet-B4, TCN, rPPG CNN, Mel 2D-CNN, Late Fusion) are clearly identifiable.</div>
+    <div class="checkbox-item"><span class="check-box">&#10003;</span> The interface allows a user to trigger the AI process and view its output in real time.</div>
+    <div class="checkbox-item"><span class="check-box">&#10003;</span> Screenshots and forensic reports of actual runs are documented and reproducible.</div>
+    <div class="checkbox-item"><span class="check-box">&#10003;</span> Run instructions and required dependencies are provided.</div>
+    <div class="checkbox-item"><span class="check-box">&#10003;</span> No placeholder logic or pre-written static output is used in place of AI processing.</div>
+
+    <h2 class="section-heading">8. Scope and Project Boundaries</h2>
+    <p class="answer-text">
+      The project strictly adheres to a functional proof-of-concept focused on core multimodal AI forensic detection. Out-of-scope commercial features (user account billing, cloud auto-scaling, closed-source watermarking APIs like SynthID) were intentionally omitted.
+    </p>
+
+    <h2 class="section-heading">9. Student Declaration</h2>
+    <p class="answer-text">
+      We confirm that the submitted prototype contains an implemented AI technique and that the demonstrated results are generated by the submitted code. Any external datasets, libraries, or reused resources are acknowledged.
+    </p>
+    <div style="margin-top: 14px; margin-bottom: 12px; font-size: 9.5pt; line-height: 1.8;">
+      <div><strong>Student Signature(s):</strong></div>
+      <div>1. <u>Muhammed Shafi (243588)</u> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Date:</strong> <u>20 November 2026</u></div>
+      <div>2. <u>Muhammed Hassaan (243582)</u> &nbsp;&nbsp;&nbsp;&nbsp; <strong>Date:</strong> <u>20 November 2026</u></div>
+      <div>3. <u>Muhammed Usman (243604)</u> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Date:</strong> <u>20 November 2026</u></div>
+    </div>
+
+    <h2 class="section-heading">10. Submission Deadline</h2>
+    <p class="answer-text" style="font-size: 9.5pt; color: #4b5563;">
+      Submit the working project code by <strong>20 November 2026</strong>. Follow the deadline and ensure that the submitted code is functional and can be executed for demonstration.
+    </p>
+  </div>
+  <div class="footer-text">AI Project – Working Prototype Template | Page 3</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "headers": [
+    {
+      "source": "/downloads/(.*)\\.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/downloads/BioSentinel-1.0.0.apk",
+      "destination": "/downloads/BioSentinel-1.2.0.apk",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/BioSentinel-1.0.1.apk",
+      "destination": "/downloads/BioSentinel-1.2.0.apk",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/BioSentinel-1.1.0.apk",
+      "destination": "/downloads/BioSentinel-1.2.0.apk",
+      "permanent": false
+    }
+  ]
+}

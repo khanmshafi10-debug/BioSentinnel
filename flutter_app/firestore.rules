@@ -1,0 +1,42 @@
+rules_version = '2';
+
+// BioSentinel Cloud Firestore rules.
+//   users/{uid}               profile (name, email, createdAt)      - only that user
+//   users/{uid}/scans/{id}    saved scans and reports               - only that user
+//   config/server             public address of the AI server       - read: any signed-in user
+//                                                                   - write: only the server account
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['name', 'email', 'createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 100;
+
+      match /scans/{scanId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['time', 'file', 'media', 'verdict', 'source', 'p_fake', 'report_json'])
+          && request.resource.data.file is string && request.resource.data.file.size() <= 300
+          && (!('report_json' in request.resource.data) || request.resource.data.report_json.size() <= 1000000);
+      }
+    }
+
+    match /config/server {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == 'WhCqnrovbnbMGAkDvd8zkRMU2S63';
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

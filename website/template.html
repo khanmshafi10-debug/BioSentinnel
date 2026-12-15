@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioSentinel for Android: check if a video, voice or document is AI-made</title>
+  <meta name="description" content="Free Android app that checks videos, photos, voice notes and documents for deepfakes and AI writing. Download the APK.">
+  <meta name="theme-color" content="#EC0000">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <meta property="og:title" content="BioSentinel for Android">
+  <meta property="og:description" content="Real faces have a pulse. Deepfakes don't. Check videos, photos, voice notes and documents.">
+  <meta property="og:image" content="/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #ffffff;
+      --ink: #000000;
+      --signal: #ec0000;
+      --grid: #f6d6d6;
+      --grid-strong: #eebcbc;
+      --link: #0024ff;
+      --slate: #4a4a4a;
+      --measure: 64ch;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      font-variation-settings: "wdth" 100;
+    }
+    a { color: var(--link); text-underline-offset: 0.18em; }
+    a:focus-visible, button:focus-visible, .download:focus-visible {
+      outline: 3px solid var(--link);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+    /* ---- header ---- */
+    .top { padding: 1.1rem 0; }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: 0.6rem; color: var(--ink); text-decoration: none; }
+    .brand img { width: 44px; height: auto; }
+    .brand span { font-weight: 800; font-size: 1.25rem; font-variation-settings: "wdth" 112; letter-spacing: -0.01em; }
+    .top a.small { font-weight: 700; font-size: 0.95rem; color: var(--ink); }
+
+    /* ---- hero: ECG chart paper ---- */
+    .hero {
+      position: relative;
+      padding: clamp(2.5rem, 7vw, 5.5rem) 0 0;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(var(--grid-strong) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px),
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+      border-bottom: 1px solid var(--grid-strong);
+      overflow: hidden;
+    }
+    .hero h1 {
+      margin: 0;
+      max-width: 13ch;
+      font-weight: 900;
+      font-size: clamp(2.6rem, 8.5vw, 6.2rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      font-variation-settings: "wdth" 125;
+    }
+    .hero h1 .second { display: block; font-weight: 400; font-variation-settings: "wdth" 62; letter-spacing: 0; }
+    .lede { max-width: 46ch; margin: 1.4rem 0 2rem; font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--slate); }
+    .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; position: relative; z-index: 2; }
+    .download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 60px;
+      padding: 0.95rem 1.6rem;
+      background: var(--signal);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      text-decoration: none;
+      border-radius: 6px;
+      box-shadow: 0 2px 0 #9e0000;
+    }
+    .download:hover { background: #d30000; }
+    .download:active { transform: translateY(1px); box-shadow: 0 1px 0 #9e0000; }
+    .download svg { width: 22px; height: 22px; flex: none; }
+    .facts { margin: 0; color: var(--slate); font-size: 0.98rem; }
+    .facts strong { color: var(--ink); }
+    .trace { display: block; width: 100%; height: clamp(110px, 18vw, 190px); margin-top: clamp(1.5rem, 4vw, 3rem); }
+    .trace path { fill: none; stroke: var(--signal); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .trace .flat { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 6 7; }
+    .trace-labels { display: flex; justify-content: space-between; padding-bottom: 0.9rem; font-size: 0.9rem; color: var(--slate); }
+    @media (prefers-reduced-motion: no-preference) {
+      .trace .beat { stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: draw 2.4s cubic-bezier(.6,0,.2,1) 0.3s forwards; }
+      @keyframes draw { to { stroke-dashoffset: 0; } }
+    }
+
+    /* ---- sections ---- */
+    section { padding: clamp(3rem, 8vw, 5.5rem) 0 0; }
+    h2 {
+      margin: 0 0 1rem;
+      font-weight: 850;
+      font-size: clamp(1.8rem, 4.5vw, 2.7rem);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      font-variation-settings: "wdth" 118;
+    }
+    .intro { max-width: var(--measure); color: var(--slate); margin: 0 0 2rem; }
+
+    .checks { display: grid; grid-template-columns: 1fr; gap: 0; margin: 0; padding: 0; list-style: none; }
+    .checks li { display: grid; grid-template-columns: 3.2rem 1fr; gap: 0 1rem; padding: 1.3rem 0; border-top: 2px solid var(--ink); }
+    .checks svg { width: 3.2rem; height: 2rem; }
+    .checks svg path { fill: none; stroke: var(--signal); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .checks h3 { margin: 0 0 0.25rem; font-size: 1.2rem; font-weight: 800; font-variation-settings: "wdth" 110; }
+    .checks p { margin: 0; color: var(--slate); max-width: 52ch; }
+    @media (min-width: 760px) {
+      .checks { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+    }
+
+    .steps { counter-reset: step; list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+    .steps li { counter-increment: step; display: grid; grid-template-columns: 3.5rem 1fr; align-items: start; }
+    .steps li::before {
+      content: counter(step);
+      font-weight: 900; font-size: 2.6rem; line-height: 1; color: var(--signal);
+      font-variation-settings: "wdth" 125;
+    }
+    .steps h3 { margin: 0.15rem 0 0.25rem; font-size: 1.2rem; font-weight: 800; }
+    .steps p { margin: 0; color: var(--slate); max-width: 56ch; }
+    @media (min-width: 900px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+
+    .split { display: grid; gap: 2.5rem; }
+    .split p { max-width: var(--measure); color: var(--slate); margin: 0 0 1rem; }
+    @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+
+    .verify { margin-top: clamp(3rem, 8vw, 5rem); padding: 1.6rem; border: 2px solid var(--ink); border-radius: 6px; }
+    .verify h2 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .verify p { margin: 0 0 0.9rem; color: var(--slate); max-width: var(--measure); }
+    .hash {
+      display: block; padding: 0.8rem 1rem; background: #f7f7f7; border-radius: 4px;
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.9rem;
+      overflow-wrap: anywhere; user-select: all;
+    }
+    .verify code.cmd { font-family: ui-monospace, Consolas, monospace; font-size: 0.9rem; }
+
+    footer { margin-top: clamp(3rem, 8vw, 5rem); padding: 2rem 0 3rem; border-top: 1px solid #e3e3e3; color: var(--slate); font-size: 0.95rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    footer p { margin: 0; max-width: 60ch; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="BioSentinel home">
+        <img src="/logo.svg" alt="" width="44" height="35">
+        <span>BioSentinel</span>
+      </a>
+      <a class="small" href="#install">How to install</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <h1>Real faces have a pulse. <span class="second">Deepfakes don't.</span></h1>
+        <p class="lede">BioSentinel checks videos, photos, voice notes and documents for signs of AI. It looks for the tiny colour changes a heartbeat leaves in a real face, listens for cloned voices and spots AI-written text.</p>
+        <div class="cta">
+          <a class="download" href="/downloads/{{APK_FILE}}" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg>
+            Download for Android
+          </a>
+          <p class="facts"><strong>Free.</strong> Version {{VERSION}}, {{SIZE}} MB. Needs Android 7.0 or newer.</p>
+        </div>
+      </div>
+      <svg class="trace" viewBox="0 0 1200 160" preserveAspectRatio="none" role="img" aria-label="A heartbeat trace that goes flat on the right, as in a face with no pulse">
+        <path class="beat" d="M0 100 H140 l12 -10 l10 10 H210 l10 30 l14 -118 l14 106 l10 -18 H300 q20 -22 40 0 H470 l12 -10 l10 10 H540 l10 30 l14 -118 l14 106 l10 -18 H630 q20 -22 40 0 H760"/>
+        <path class="flat" d="M760 100 H1200"/>
+      </svg>
+      <div class="wrap trace-labels" aria-hidden="true"><span>Real face: pulse found</span><span>Deepfake: no pulse</span></div>
+    </div>
+
+    <section aria-labelledby="checks">
+      <div class="wrap">
+        <h2 id="checks">What it checks</h2>
+        <p class="intro">Pick a file on your phone. BioSentinel runs the checks that fit it and gives one clear verdict with the evidence behind it.</p>
+        <ul class="checks">
+          <li>
+            <svg viewBox="0 0 52 32" aria-hidden="true"><path d="M2 22 H14 l4 -14 l6 20 l4 -10 H50"/></svg>
+            <div><h3>Blood pulse in a face</h3><p>A living face changes colour very slightly with every heartbeat. Generated faces usually don't, and their forehead and cheeks rarely agree.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 52 32" aria-hidden="true"><path d="M2 16 q6 -12 12 0 t12 0 t12 0 t12 0"/></svg>
+            <div><h3>Face movement over time</h3><p>Blinks, jitter around the face edges and frames that don't quite follow on. Single frames can look perfect, so the whole clip is read in order.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 52 32" aria-hidden="true"><path d="M4 16 V16 M10 10 V22 M16 4 V28 M22 12 V20 M28 7 V25 M34 13 V19 M40 9 V23 M46 14 V18"/></svg>
+            <div><h3>Cloned voices</h3><p>Voice notes, calls and video soundtracks are checked for the phase breaks and spectral marks that voice-cloning tools leave behind.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 52 32" aria-hidden="true"><path d="M8 6 H36 M8 13 H44 M8 20 H30 M8 27 H40"/></svg>
+            <div><h3>AI-written documents</h3><p>PDF, Word and text files are scored passage by passage, and checked for AI-tool labels and text pasted straight from a chatbot.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <h2 id="install-title">Install in three steps</h2>
+        <p class="intro">BioSentinel isn't in the Play Store yet, so Android asks you to allow the install once.</p>
+        <ol class="steps">
+          <li><div><h3>Download the APK</h3><p>Tap <a href="/downloads/{{APK_FILE}}" download>Download for Android</a> on your phone. If Chrome warns about the file type, tap Download anyway.</p></div></li>
+          <li><div><h3>Allow this install</h3><p>Open the downloaded file. When Android asks, turn on <em>Allow from this source</em> for your browser, then tap Install.</p></div></li>
+          <li><div><h3>Create your account</h3><p>Open BioSentinel and create an account with your email. Your scans are saved to it, so you can see them again on another phone.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section aria-labelledby="how">
+      <div class="wrap split">
+        <div>
+          <h2 id="how">How scans run</h2>
+          <p>Your file is sent over an encrypted connection to the BioSentinel AI server, which runs the face, pulse, voice and writing models on a graphics card. Results come back in seconds for most files.</p>
+          <p>If that server is offline, the app switches by itself to an always-on cloud copy of the same models. It has no graphics card, so a scan can take a little longer, and it skips the Sightengine second opinion. Both servers only answer signed-in BioSentinel users.</p>
+        </div>
+        <div>
+          <h2>Your data</h2>
+          <p>Your account and saved scans are kept in Google Firebase. Only you can read your scans. The server deletes each file as soon as it has been analysed and keeps only a short log of file names and verdicts. On the main server, photos and video frames may also be sent to Sightengine, an AI-image detection service, for a second opinion. Documents never leave the server.</p>
+          <p>A score is a probability, not proof. Use it alongside your own judgement, especially before acting on money, news or a person's reputation.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="verify" id="verify">
+        <h2>Check your download</h2>
+        <p>This is the SHA-256 fingerprint of {{APK_FILE}}. If yours matches, the file is exactly the one published here.</p>
+        <code class="hash">{{SHA256}}</code>
+        <p style="margin-top:0.9rem">On Windows: <code class="cmd">certutil -hashfile {{APK_FILE}} SHA256</code>. On Mac or Linux: <code class="cmd">shasum -a 256 {{APK_FILE}}</code>.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>BioSentinel {{VERSION}}, published {{DATE}}.</p>
+      <p>Deepfake detection is never perfect. Treat every result as evidence to weigh, not a final answer.</p>
+    </div>
+  </footer>
+</body>
+</html>

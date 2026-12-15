@@ -1,0 +1,41 @@
+# --- core (signal processing, preprocessing, fusion, tests) ---
+numpy>=1.26
+scipy>=1.11
+opencv-python-headless>=4.9
+scikit-learn>=1.3        # tests only (reference AUC)
+pandas>=2.0
+matplotlib>=3.8
+pytest>=8.0
+
+# --- deep learning (training + inference) ---
+torch>=2.3
+torchvision>=0.18
+# facenet-pytorch (MTCNN) is installed separately with --no-deps because its metadata pins an old torch:
+#   pip install facenet-pytorch --no-deps pillow tqdm
+soundfile>=0.12          # read ASVspoof .flac / decode audio bytes
+pyarrow>=15              # read the ASVspoof parquet mirror (scripts/ingest_asvspoof_parquet.py)
+requests>=2.31           # stream DigiFakeAV tars (scripts/ingest_digifakeav.py)
+
+timm>=1.0                # EfficientNet-B7 for the pretrained DFDC-winner branch (sentinel/models/dfdc.py)
+
+# --- provenance checks (sentinel/provenance.py) ---
+c2pa-python>=0.38        # read C2PA Content Credentials (MIT OR Apache-2.0)
+PyWavelets>=1.5          # needed by invisible-watermark
+cryptography>=42         # tests only: sign test files with a throw-away certificate
+# invisible-watermark (Stable Diffusion watermark decoder) is installed separately with --no-deps because it
+# pulls in the full opencv-python, which conflicts with opencv-python-headless:
+#   pip install invisible-watermark --no-deps
+
+# --- portal ---
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9  # file uploads
+streamlit>=1.33
+requests>=2.31
+
+# system: ffmpeg must be on PATH (audio extraction, WebM support)
+
+# --- documents (sentinel/document.py) ---
+pypdf>=5                 # PDF text and metadata
+transformers>=4.44,<5    # AI-text classifier; weights in weights_text/:
+#   fakespot-ai/roberta-base-ai-text-detection-v1 (Apache-2.0, ~500 MB) via huggingface_hub.snapshot_download

@@ -1,0 +1,50 @@
+name: flutter_3_project
+description: "BioSentinel: multimodal deepfake forensics (face, rPPG pulse and voice)."
+publish_to: 'none'
+version: 1.2.0+4
+
+environment:
+  sdk: ^3.13.2
+
+dependencies:
+  cloud_firestore: ^7.2.0
+  cryptography: ^2.9.0
+  file_picker: ^13.3.3
+  firebase_auth: ^7.1.0
+  firebase_core: ^5.2.0
+  flutter:
+    sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  flutter_svg: ^2.3.2
+  http: ^1.6.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
+
+  fonts:
+    # Weight mapping mirrors the site's @font-face rules:
+    # 400 -> Light, 500 -> Roman, 600 -> Medium, 700 -> Bold
+    - family: NeueHaas
+      fonts:
+        - asset: assets/fonts/NeueHaasDisplay-Light.ttf
+          weight: 400
+        - asset: assets/fonts/NeueHaasDisplay-Roman.ttf
+          weight: 500
+        - asset: assets/fonts/NeueHaasDisplay-Medium.ttf
+          weight: 600
+        - asset: assets/fonts/NeueHaasDisplay-Bold.ttf
+          weight: 700
+    - family: SharpSans
+      fonts:
+        - asset: assets/fonts/SharpSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/SharpSans-Bold.ttf
+          weight: 700
